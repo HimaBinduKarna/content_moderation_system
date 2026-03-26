@@ -1,0 +1,80 @@
+install python 3.10.x
+
+create folder: civility_ai_backend
+
+Create Virtual Environment
+    python -m venv venv
+
+Activate Virtual Environment
+    venv\Scripts\activate
+
+Upgrade pip
+    python -m pip install --upgrade pip
+
+Install All Required Packages
+    pip install django djangorestframework transformers torch opencv-python pillow moviepy pymysql python-dotenv
+
+Save Requirements File
+    pip freeze > requirements.txt
+
+install requirements
+    pip install -r requirements.txt
+
+CREATE DJANGO PROJECT
+    django-admin startproject civility_ai
+    cd civility_ai
+
+Create App
+    python manage.py startapp moderation
+
+Create Additional Folders (create utils folder)
+    moderation/utils/
+        text_model.py
+        image_model.py
+        video_model.py
+        decision_engine.py
+
+Create Media Folder
+    mkdir media
+
+FINAL PROJECT STRUCTURE:
+    civility_ai_backend/
+    │
+    ├── venv/
+    ├── requirements.txt
+    │
+    ├── civility_ai/
+    │   ├── settings.py
+    │   ├── urls.py
+    │
+    ├── moderation/
+    │   ├── __init__.py
+    │   ├── views.py
+    │   ├── models.py
+    │   ├── urls.py   ← create this
+    │   │
+    │   ├── utils/
+    │   │   ├── text_model.py
+    │   │   ├── image_model.py
+    │   │   ├── video_model.py
+    │   │   └── decision_engine.py
+    │
+    ├── media/
+    ├── manage.py
+
+Register App:
+    Open settings.py and add
+        INSTALLED_APPS = [
+            'rest_framework',
+            'moderation',
+        ]
+    Media Setup
+        MEDIA_URL = '/media/'
+        MEDIA_ROOT = 'media/'
+
+Create URLs File: moderation/urls.py
+
+Run Server: python manage.py runserver  /  correct path:((venv) PS C:\civility_ai_backend\civility_ai> python manage.py runserver)
+Open:
+👉 http://127.0.0.1:8000/
+Django page appears -> server created successfully
