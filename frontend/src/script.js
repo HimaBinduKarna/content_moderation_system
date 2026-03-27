@@ -1,40 +1,31 @@
-const typeSelect = document.getElementById("type");
-
-const textInput = document.getElementById("textInput");
-const uploadBox = document.getElementById("uploadBox");
-const fileInput = document.getElementById("fileInput");
-const uploadText = document.getElementById("uploadText");
-
-const resultCard = document.getElementById("resultCard");
-const loading = document.getElementById("loading");
-
-const textResult = document.getElementById("textResult");
-const mediaResult = document.getElementById("mediaResult");
-
 let selectedFile = null;
 let isRendering = false;
 
-/* ================= SWITCH UI ================= */
-typeSelect.addEventListener("change", () => {
-  if (typeSelect.value === "text") {
-    textInput.style.display = "block";
-    uploadBox.style.display = "none";
-  } else {
-    textInput.style.display = "none";
-    uploadBox.style.display = "block";
+
+/* ================= FILE ================= */
+document.addEventListener("click", (e) => {
+  if (e.target.closest("#uploadBox")) {
+    document.getElementById("fileInput")?.click();
   }
 });
 
-/* ================= FILE ================= */
-uploadBox.onclick = () => fileInput.click();
+document.addEventListener("change", (e) => {
+  if (e.target.id === "fileInput") {
+    const fileInput = e.target;
+    const uploadText = document.getElementById("uploadText");
 
-fileInput.onchange = () => {
-  selectedFile = fileInput.files[0];
-  uploadText.innerText = selectedFile?.name || "Click to upload";
-};
+    selectedFile = fileInput.files[0];
+    uploadText.innerText = selectedFile?.name || "Click to upload";
+  }
+});
 
 /* ================= RESET ================= */
 function resetForm() {
+  const textInput = document.getElementById("textInput");
+  const fileInput = document.getElementById("fileInput");
+  const uploadText = document.getElementById("uploadText");
+  const resultCard = document.getElementById("resultCard");
+
   textInput.value = "";
   fileInput.value = "";
   selectedFile = null;
@@ -61,9 +52,14 @@ function toggleSidebar() {
 /* ================= MAIN ANALYZE ================= */
 async function analyzeContent() {
 
-  if (isRendering) return;   // 🔥 prevent double rendering
+  if (isRendering) return;
 
-  const type = typeSelect.value;
+  const type = document.getElementById("type")?.value;
+  const textInput = document.getElementById("textInput");
+  const resultCard = document.getElementById("resultCard");
+  const loading = document.getElementById("loading");
+  const textResult = document.getElementById("textResult");
+  const mediaResult = document.getElementById("mediaResult");
 
   resultCard.classList.remove("d-none");
   textResult.classList.add("d-none");
@@ -76,7 +72,7 @@ async function analyzeContent() {
 
     if (type === "text") {
       if (!textInput.value.trim()) {
-        alert("Enter text");
+        window.alert("Enter text");
         loading.classList.add("d-none");
         return;
       }
@@ -93,7 +89,7 @@ async function analyzeContent() {
 
     else if (type === "image") {
       if (!selectedFile) {
-        alert("Upload image");
+        window.alert("Upload image");
         loading.classList.add("d-none");
         return;
       }
@@ -112,7 +108,7 @@ async function analyzeContent() {
 
     else if (type === "video") {
       if (!selectedFile) {
-        alert("Upload video");
+        window.alert("Upload video");
         loading.classList.add("d-none");
         return;
       }
@@ -133,14 +129,17 @@ async function analyzeContent() {
 
   } catch (e) {
     console.error(e);
-    alert("Error occurred. Check console (F12)");
+    window.alert("Error occurred. Check console (F12)");
     loading.classList.add("d-none");
   }
 }
 
 /* ================= TEXT RESULT ================= */
 function showText(data) {
-  isRendering = true;   // 🔥 lock
+  isRendering = true;
+
+  const textResult = document.getElementById("textResult");
+  const mediaResult = document.getElementById("mediaResult");
 
   textResult.classList.remove("d-none");
   mediaResult.classList.add("d-none");
@@ -162,7 +161,10 @@ function showText(data) {
 
 /* ================= MEDIA RESULT ================= */
 function showMedia(data, isVideo) {
-  isRendering = true;   // 🔥 lock
+  isRendering = true;
+
+  const textResult = document.getElementById("textResult");
+  const mediaResult = document.getElementById("mediaResult");
 
   textResult.classList.add("d-none");
   mediaResult.classList.remove("d-none");
@@ -213,6 +215,8 @@ async function fetchHistory() {
     const data = await res.json();
 
     const table = document.getElementById("historyTable");
+    if (!table) return;
+
     table.innerHTML = "";
 
     let grouped = {};
@@ -258,7 +262,7 @@ async function fetchHistory() {
 
 /* ================= CLEAR HISTORY ================= */
 async function clearHistory() {
-  if (!confirm("Are you sure you want to clear all history?")) return;
+  if (!window.confirm("Are you sure you want to clear all history?")) return;
 
   await fetch("http://127.0.0.1:8000/api/clear-history/", {
     method: "DELETE"
@@ -286,11 +290,13 @@ function openText(text) {
 }
 
 function refreshPage() {
-  location.reload();
+  window.location.reload();
 }
 
-/* ================= INIT ================= */
-window.onload = () => {
-  uploadBox.style.display = "none";
-  fetchHistory();
-};
+
+/* ================= FIX FOR REACT ================= */
+window.toggleSidebar = toggleSidebar;
+window.fetchHistory = fetchHistory;
+window.clearHistory = clearHistory;
+window.analyzeContent = analyzeContent;
+window.openText = openText;
