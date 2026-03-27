@@ -22,7 +22,7 @@
 
   <h1 class="logo m-0">CIVILITY.AI</h1>
 
-  <button class="refresh-btn ms-auto" onclick="resetForm()">
+  <button class="refresh-btn ms-auto" onclick="resetPage()">
     <i class="bi bi-arrow-clockwise"></i>
   </button>
 </div>
@@ -38,6 +38,7 @@
         <div class="d-flex justify-content-between align-items-center mb-2">
           <h5 class="m-0">🕒 History</h5>
           <button class="btn btn-sm btn-danger" onclick="clearHistory()">Clear</button>
+          <button class="btn btn-sm btn-primary ms-2" onclick="fetchHistory()">Refresh</button>
         </div>
 
         <div id="historyScroll">
@@ -46,6 +47,9 @@
               <thead>
                 <tr>
                   <th>📄 Type</th>
+                  <th>👤 User</th>
+                  <th>📎 Content</th>
+                  <th>🔢 Count</th>
                   <th>⚡ Status</th>
                   <th>🎯 Score</th>
                   <th>🏷 Label</th>
@@ -84,7 +88,7 @@
 
           <input type="file" id="fileInput" class="d-none">
 
-          <button class="analyze-btn mt-3 w-100" onclick="analyzeContent()">Analyze</button>
+          <button type="button" class="analyze-btn mt-3 w-100" onclick="analyzeContent()">Analyze</button>
 
           <div id="loading" class="mt-2 d-none text-primary">AI Processing...</div>
         </div>

@@ -20,6 +20,9 @@ Save Requirements File
 install requirements
     pip install -r requirements.txt
 
+pip uninstall numpy -y
+pip install numpy==1.26.4
+
 CREATE DJANGO PROJECT
     django-admin startproject civility_ai
     cd civility_ai
@@ -78,3 +81,9 @@ Run Server: python manage.py runserver  /  correct path:((venv) PS C:\civility_a
 Open:
 👉 http://127.0.0.1:8000/
 Django page appears -> server created successfully
+
+
+USE civility_db;
+SHOW TABLES;
+DESCRIBE moderation_history;
+SELECT * FROM moderation_history;

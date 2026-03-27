@@ -8,6 +8,14 @@ class History(models.Model):
     label = models.CharField(max_length=100)
     created_at = models.DateTimeField(auto_now_add=True)
 
-    def __str__(self):
-        return self.content_type
+    # ✅ NEW FIELDS (you already added in DB)
+    user_name = models.CharField(max_length=100, default="User_1", null=True)
+    text_content = models.TextField(null=True, blank=True)
+    file_path = models.CharField(max_length=255, null=True, blank=True)
+    content_hash = models.CharField(max_length=255, null=True, blank=True)
+    upload_count = models.IntegerField(default=1, null=True)
+
+    class Meta:
+        db_table = "moderation_history"
 # Create your models here.
+
