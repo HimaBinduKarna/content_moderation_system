@@ -170,23 +170,35 @@ def analyze_video(request):
         return Response({"error": str(e)}, status=500)
 
 # ================= HISTORY =================
+from django.utils.timezone import localtime
+
+
 @api_view(['GET'])
 def get_history(request):
     data = History.objects.all().order_by('-created_at')[:20]
 
     result = []
     for item in data:
+
+        # 🔥 FORCE IST using localtime (correct way)
+        ist_time = localtime(item.created_at)
+
+        print("RAW:", item.created_at)
+        print("IST:", ist_time)
+
         result.append({
             "type": item.content_type,
             "status": item.status,
             "confidence": item.confidence,
             "label": item.label,
-            "time": item.created_at.strftime("%H:%M:%S"),
+
+            # ✅ FINAL FORMAT
+            "time": ist_time.strftime("%d/%b/%Y %H:%M:%S"),
+
             "user": item.user_name,
             "text": item.text_content,
             "file": item.file_path
         })
-
     return Response(result)
 
 @api_view(['DELETE'])

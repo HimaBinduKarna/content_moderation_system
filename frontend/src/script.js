@@ -1,7 +1,6 @@
 let selectedFile = null;
 let isRendering = false;
 
-
 /* ================= FILE ================= */
 document.addEventListener("click", (e) => {
   if (e.target.closest("#uploadBox")) {
@@ -249,7 +248,7 @@ async function fetchHistory() {
         <td>${item.status}</td>
         <td>${item.confidence.toFixed(2)}%</td>
         <td>${item.label}</td>
-        <td>${item.time}</td>
+        <td>${item.time}</td>   <!-- ✅ Direct display -->
       `;
 
       table.appendChild(row);
@@ -292,7 +291,6 @@ function openText(text) {
 function refreshPage() {
   window.location.reload();
 }
-
 
 /* ================= FIX FOR REACT ================= */
 window.toggleSidebar = toggleSidebar;
