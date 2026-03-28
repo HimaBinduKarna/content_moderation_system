@@ -1,10 +1,18 @@
 from transformers import pipeline
+from deep_translator import GoogleTranslator
 
-# load model once
 classifier = pipeline("text-classification", model="unitary/toxic-bert")
 
+def translate_to_english(text):
+    try:
+        return GoogleTranslator(source='auto', target='en').translate(text)
+    except:
+        return text  # fallback
+
 def analyze_text_content(text):
-    result = classifier(text)[0]
+    translated_text = translate_to_english(text)
+
+    result = classifier(translated_text)[0]
 
     return {
         "label": result['label'],
